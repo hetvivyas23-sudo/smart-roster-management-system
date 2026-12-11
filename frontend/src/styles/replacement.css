@@ -1,0 +1,162 @@
+
+/* Replacement Suggestions Modal */
+
+.replacement-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+}
+
+.replacement-modal {
+  width: min(850px, 100%);
+  max-height: 90vh;
+
+  background: white;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  box-shadow: 0 20px 60px #0f172a33;
+}
+
+/* Modal Header and Footer */
+
+.replacement-modal header,
+.replacement-modal footer {
+  padding: 20px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  flex-shrink: 0;
+
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.replacement-modal footer {
+  justify-content: flex-end;
+
+  border-bottom: 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.replacement-modal h2,
+.replacement-modal h3 {
+  margin: 0 0 8px;
+  color: #172033;
+}
+
+.replacement-modal p {
+  margin: 5px 0;
+
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Modal Body */
+
+.replacement-body {
+  overflow-y: auto;
+  min-height: 0;
+
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Staffing Summary */
+
+.replacement-stats {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px;
+}
+
+.replacement-stats > div,
+.replacement-candidate {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  padding: 16px;
+
+  background: #f8fafc;
+}
+
+.replacement-stats strong {
+  font-size: 26px;
+  color: #172033;
+}
+
+/* Replacement Employee Cards */
+
+.replacement-candidate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.replacement-candidate .text-warning {
+  color: #b45309;
+}
+
+/* Excluded Employees */
+
+.replacement-modal summary {
+  cursor: pointer;
+  color: #2563eb;
+}
+
+/* Action Button */
+
+.conflicts-page .replacement-action {
+  white-space: nowrap;
+}
+
+/* Success Notice */
+
+.replacement-notice {
+  padding: 14px;
+
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+
+  color: #1e40af;
+
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+  .replacement-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .replacement-body {
+    padding: 16px;
+  }
+
+}

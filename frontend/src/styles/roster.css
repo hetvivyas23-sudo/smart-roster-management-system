@@ -1,0 +1,306 @@
+
+/* ==============================
+   MONTHLY ROSTER PAGE
+============================== */
+
+.roster-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ==============================
+   ROSTER TOOLBAR
+============================== */
+
+.roster-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.roster-period {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.roster-period > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.roster-period .form-control {
+  width: auto;
+  min-width: 100px;
+}
+
+.roster-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.roster-actions .btn {
+  white-space: nowrap;
+}
+
+/* ==============================
+   SUMMARY CARDS
+============================== */
+
+.roster-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.roster-summary-grid .card {
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.roster-summary-grid .stat-label {
+  margin-bottom: 12px;
+}
+
+.roster-summary-grid .stat-value {
+  font-size: 28px;
+}
+
+/* ==============================
+   ROSTER FILTERS
+============================== */
+
+.roster-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.roster-filter-grid .form-group {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.roster-filter-grid .form-control {
+  width: 100%;
+}
+
+.roster-filter-grid .btn {
+  min-height: 40px;
+}
+
+/* ==============================
+   SUCCESS / INFORMATION MESSAGE
+============================== */
+
+.roster-message {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+
+  padding: 14px 18px;
+  border-radius: 8px;
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ==============================
+   ROSTER TABLE
+============================== */
+
+.roster-page .data-table {
+  min-width: 1050px;
+}
+
+.roster-page .data-table th {
+  font-size: 12px;
+  padding: 15px;
+}
+
+.roster-page .data-table td {
+  vertical-align: middle;
+  padding: 15px;
+}
+
+.roster-page .data-table td:first-child {
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.roster-page .data-table td:nth-child(2) {
+  white-space: nowrap;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.roster-page .data-table td:nth-child(3) {
+  min-width: 150px;
+  font-weight: 500;
+}
+
+.roster-page .data-table td:nth-child(4) {
+  white-space: nowrap;
+}
+
+.roster-page .data-table td:nth-child(6) {
+  min-width: 200px;
+}
+
+/* ==============================
+   BRAND AND PROCESS ASSIGNMENTS
+============================== */
+
+.assignment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.assignment-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  padding: 8px 10px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid var(--primary);
+  border-radius: 6px;
+}
+
+.assignment-item strong {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+.assignment-item span {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ==============================
+   PAGINATION
+============================== */
+
+.roster-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.roster-pagination p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pagination-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination-buttons span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #475569;
+  white-space: nowrap;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1200px) {
+  .roster-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .roster-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .roster-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .roster-page {
+    gap: 18px;
+  }
+
+  .roster-toolbar {
+    padding: 16px;
+  }
+
+  .roster-period {
+    width: 100%;
+  }
+
+  .roster-period .form-control {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .roster-actions {
+    width: 100%;
+  }
+
+  .roster-actions .btn {
+    flex: 1;
+  }
+
+  .roster-summary-grid {
+    gap: 12px;
+  }
+
+  .roster-summary-grid .card {
+    padding: 16px;
+  }
+
+  .roster-summary-grid .stat-value {
+    font-size: 24px;
+  }
+
+  .roster-pagination {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .roster-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .roster-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination-buttons {
+    gap: 6px;
+  }
+
+  .pagination-buttons .btn {
+    padding: 8px;
+    font-size: 12px;
+  }
+}

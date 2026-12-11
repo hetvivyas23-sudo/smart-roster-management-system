@@ -1,0 +1,260 @@
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* Dashboard heading */
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.dashboard-heading h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+
+.dashboard-heading p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* Month and year filters */
+
+.dashboard-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dashboard-filters .form-control {
+  width: auto;
+  min-width: 100px;
+}
+
+.dashboard-filters .btn {
+  white-space: nowrap;
+}
+
+/* ==============================
+   STATISTICS GRID
+============================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  min-height: 165px;
+  display: flex;
+  flex-direction: column;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.stat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-link {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #94a3b8;
+  transition: background 0.2s, color 0.2s;
+}
+
+.stat-link:hover {
+  color: var(--primary);
+  background: #eff6ff;
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   DASHBOARD BOTTOM SECTION
+============================== */
+
+.dashboard-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.dashboard-bottom .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-bottom .card-title {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.overview-month {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.overview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+
+  font-size: 13px;
+  color: #475569;
+}
+
+.overview-row strong {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.dashboard-bottom .btn {
+  align-self: flex-start;
+  margin-top: 22px;
+}
+
+.dashboard-bottom .empty-state {
+  flex: 1;
+}
+
+/* ==============================
+   TEXT COLORS
+============================== */
+
+.overview-row .text-danger {
+  color: var(--danger);
+}
+
+.overview-row .text-warning {
+  color: var(--warning);
+}
+
+.text-success {
+  color: var(--success);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+/* ==============================
+   RESPONSIVE DASHBOARD
+============================== */
+
+@media (max-width: 1300px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard {
+    gap: 18px;
+  }
+
+  .dashboard-heading h2 {
+    font-size: 22px;
+  }
+
+  .dashboard-grid {
+    gap: 12px;
+  }
+
+  .stat-card {
+    min-height: 145px;
+    padding: 16px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .dashboard-filters {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-filters .form-control {
+    flex: 1;
+  }
+
+  .dashboard-filters .btn {
+    width: 100%;
+  }
+}

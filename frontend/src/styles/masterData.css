@@ -1,0 +1,310 @@
+
+/* Master Data Management */
+
+.master-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Summary Cards */
+
+.master-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.master-summary-card {
+  padding: 24px;
+}
+
+.master-summary-card p {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.master-summary-card h2 {
+  margin: 0;
+  font-size: 30px;
+  color: #172033;
+}
+
+.master-summary-card .master-green {
+  color: #16a34a;
+}
+
+.master-summary-card .text-danger {
+  color: #dc2626;
+}
+
+/* Search and Filters */
+
+.master-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.master-search {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+}
+
+.master-search svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+}
+
+.master-search input {
+  width: 100%;
+  padding-left: 40px;
+}
+
+.master-toolbar select {
+  width: auto;
+  min-width: 150px;
+}
+
+/* Table */
+
+.master-table {
+  width: 100%;
+  min-width: 800px;
+}
+
+.master-table td,
+.master-table th {
+  padding: 16px 12px;
+  font-size: 13px;
+}
+
+.master-table td {
+  vertical-align: middle;
+}
+
+.master-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.master-actions .btn {
+  white-space: nowrap;
+}
+
+.master-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+
+  color: #dc2626;
+  background: #fff1f2;
+  cursor: pointer;
+}
+
+.master-delete:hover {
+  background: #fee2e2;
+}
+
+.master-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Success Message */
+
+.master-success {
+  padding: 15px 18px;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 14px;
+}
+
+/* Modal */
+
+.master-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  background: rgba(15, 23, 42, 0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+}
+
+.master-modal {
+  width: min(750px, 100%);
+  max-height: 90vh;
+
+  background: white;
+  border-radius: 16px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  box-shadow: 0 20px 60px #0f172a33;
+}
+
+.master-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 22px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.master-modal-header h2 {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: 23px;
+}
+
+.master-modal-header p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.master-modal form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.master-modal-body {
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.master-modal-body .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.master-modal-body .form-group > label {
+  color: #334155;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.master-modal-body .form-control {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.master-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  padding: 20px 24px;
+
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+
+  flex-shrink: 0;
+}
+
+/* Checkbox Fields */
+
+.master-checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.master-checkbox {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  background: #f8fafc;
+  color: #334155;
+
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.master-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: #2563eb;
+  flex-shrink: 0;
+}
+
+.master-checkbox span {
+  overflow-wrap: anywhere;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 900px) {
+  .master-checkbox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .master-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .master-checkbox-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .master-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .master-toolbar select {
+    width: 100%;
+  }
+
+  .master-modal-body {
+    padding: 16px;
+  }
+
+  .master-modal-header,
+  .master-modal-footer {
+    padding: 16px;
+  }
+}
